@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+<rect width="400" height="600" rx="34" fill="#112e47"/>
+<path fill="#ffdfb1" d="M24 377V190a176 166 0 0 1 352 0v187z"/>
+<circle cx="258" cy="139" r="86" fill="#f6723f"/>
+<path fill="#ffb269" d="M24 240l56-31 43 12 86-44 25 17 52-22 90 56v129H24z"/>
+<path fill="#338c8d" d="M24 290l121-163 93 124 70-63 68 85v149H24z"/>
+<path fill="#fff5de" d="M103 183l42-56 48 64-43-26-11 20-5-23z"/>
+<path fill="#17596a" d="M24 356l81-105 37 50 109-111 125 135v115H24z"/>
+<path fill="#112e47" d="M24 312l96 42 148-40 108-44v171H24z"/>
+<path fill="#ffdfb1" d="M76 459C295 413 306 371 140 371C296 358 363 371 234 420L380 459Z"/>
+<g fill="#112e47"><path id="tree" d="M55 245l-15 34h8l-16 31h11l-19 34h62l-16-35h9l-16-31h6z"/><path d="M84 128l16-10 14 5 19-15-18 24-15-7zm44-37 14-8 13 4 18-11-17 18-14-5z"/></g>
+<path d="M53 517v-32h22q18 0 18 15t-18 15H53m21 0 22 29m19-59v59m24-59h12q26 0 26 29t-26 30h-12zm106 10q-6-12-21-10-20 1-20 29t21 30q14 0 21-7v-22h-17m79-30h-35v59h35m-35-30h28" transform="translate(4 -2) scale(1.1 1)" stroke="#ffdfb1" stroke-width="11" fill="none"/>
+<path stroke="#fa7542" stroke-width="6" d="M91 570h218"/>
+</svg>

@@ -1,0 +1,80 @@
+Gangsheet Studio 0.2   /   Windows x64   /   Local validation
+
+The built-in examples use original sample artwork and illustrative prices.
+Use the synthetic sample order when comparing different print workflows.
+
+AUTOMATED CHECKS
+
+15 Rust tests passed in release mode. They cover the two-logo calculation,
+alternate area methods, minimum and rounded charges, the 2,000-piece roll,
+a staggered layout, nesting in an open L, invalid margins, locks, cancellation,
+project reopening, PNG/JPEG/WebP/TIFF/SVG input, transparent edges, custom
+RGB conversion and small output files at 150, 240, 300 and 600 PPI. Simulated
+UI input exercised selection, locking, undo, redo, rates, export settings,
+switching sheets, dark mode, unit changes, custom mixed-unit entry and
+both slice shortcuts. Further checks cover inch pricing, legacy settings,
+trimming, saved projects, exact lengths beyond format capacity, out-of-bounds
+coordinates and both sample projects generated during packaging.
+
+The native app rendered at 1340 by 840, 1100 by 675 and 1060 by 620.
+The preview used a hardware OpenGL renderer during local testing.
+The startup check also passed with developer tools removed from the process search path.
+The build is unsigned. OpenGL support from the graphics driver is required.
+
+SLICING AND UNITS IN 0.2
+
+Three proof runs each produced three PNGs, three TIFFs and three PDFs.
+The order contained 50 copies of two designs. PNG and TIFF
+measurements used Pillow. PDF page sizes and counts used pypdf. The
+example rate was PHP 250 per meter with no rounding or minimum.
+
+Setting           Output heights at 300 PPI       Total length     Price
+1 m exact         11811, 11811, 11811 pixels      3 m              750.00
+39 in exact       11700, 11700, 11700 pixels      2.9718 m         742.95
+1 m trim last     11811, 11811, 7440 pixels       2.62992 m        657.48
+
+Every raster measured 6600 pixels wide with an sRGB profile and transparent
+corner. Each PDF measured 1584 points wide with corresponding heights of
+2834.6458, 2808 or 1785.6 points. All three sets contained 15, 15 and 20
+PDF placements. The trim-last run opened the sample saved by version 0.1
+and reopened the new sliced project before export.
+
+ORIGINAL FIXED SHEET BASELINE FROM 0.1
+
+20 rectangular Ridge designs at 4 x 6 inches, 30 round Bloom designs at
+7 inches. Sheets measure 22 x 39 inches with 0.25 inch margins and a 0.10
+inch gap. Each of three sheets exported to PNG, TIFF and PDF after saving
+and reopening the sample project.
+
+Pillow, pypdf and Poppler checks confirmed the following results.
+* 6600 by 11700 RGBA pixels for each PNG and TIFF, with transparent corners.
+* 300 PPI for TIFF and 299.9994 PPI for PNG due to whole pixels per meter.
+* Embedded sRGB profiles in PNG and TIFF. TIFF ICC field type 7 and straight
+  transparency channel type 2.
+* Three PDFs measuring 1584 by 2808 points, with 15, 15 and 20 placements.
+  A separate PDF renderer displayed the first sheet with 15 intact circles.
+
+VOLUME TRIAL FROM 0.1
+
+The Windows development PC had 32 GB of RAM. The test used 100 generated,
+mostly flat-color PNGs of 1200 by 1800 pixels, 20 copies each. The automatic
+roll split at 2 m produced 34 PNGs at 300 PPI and 62.32144 m total length.
+An independent pixel check across all files found each design 20 times and
+verified part heights and sampled blank gaps. The exporter took about 36.3 s.
+Peak process working set was about 836 MiB. This trial includes the layout
+and rendering engine and excludes an active UI. More complex art can use
+significantly more time, memory and disk space.
+
+COMPATIBILITY AND REMAINING TESTS
+
+The release has no verified end-to-end print or cut workflow with Roland
+VersaWorks, SignMaster or FlexiPRINT. The tests cover file contents only.
+Validate your own application version, device and media combination.
+Clean-machine testing, interactive latency benchmarks, large photographic
+jobs and calibrated physical proofs remain outstanding.
+
+For each shop configuration, record the version, media and color settings.
+Check one 4 x 6 inch rectangle and one 7 inch circle at actual size.
+Measure gaps and reserved margins. Confirm transparent areas and white
+ink behavior. Create a separate cut line per sticker in the shop software
+and check the full border before authorizing a production run.

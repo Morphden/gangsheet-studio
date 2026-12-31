@@ -1,0 +1,118 @@
+GANGSHEET STUDIO  0.2    |    Windows x64    |    Offline
+
+Extract the folder to a writable location and run Gangsheet Studio.exe.
+The program starts with a sample order. All starter prices are examples.
+Before quoting customers, open Edit rates and enter your own shop rates.
+
+VIEW AND UNITS
+
+Use in or m at the top to switch all length fields and rulers. You can
+also type a unit into a field, such as 39 in or 1 m. Hover over a length
+to see its conversion. A view change preserves print size and billing.
+Use Dark or Light for the entire app. Dark film changes only the preview.
+The app remembers the theme and unit in preferences.json beside the EXE.
+
+Hover over GPU preview in the status bar to see the OpenGL renderer.
+The preview reuses the artwork on the graphics device. The CPU handles
+placement, color conversion and print export.
+
+FIRST JOB
+
+1. Choose New, then Import artwork, or drop files into the window.
+   Importing into the untouched sample replaces the sample artwork.
+   Use PNG, JPG, WebP, TIFF or SVG. Click the job name to rename it.
+
+2. Click a number to type a value, then press Enter. Drag a number for
+   small changes. Link size keeps the original proportions on subsequent
+   edits. Turn it off to enter both dimensions independently.
+
+   Trim edges measures visible art. Turn it off to restore intentionally
+   empty canvas. White pixels and partly transparent pixels count as art.
+   A JPG has no transparency. Remove unwanted backgrounds before import.
+   For portable SVG files, embed images and convert lettering to paths.
+
+3. Under Sheet setup choose DTF Film, DTF Roll or Sticker Vinyl. Check
+   stock dimensions after switching presets. Fixed sheets use the entire
+   sheet length. Use Slice roll to set the length of numbered files.
+   See ROLL SLICES below for exact lengths and trimming.
+
+4. Set Design gap, Sticker border and four reserved margins. Match left
+   copies the left margin to the other three sides. The border is blank
+   space outside each sticker. The gap is measured between finished pieces.
+   Color bars, white ink settings, borders, registration marks and cut lines
+   are handled in your print and cut software.
+
+5. Use Straight rows for simpler cuts or Shape-aware for tighter packing.
+   Changes trigger arrangement after editing. Auto-arrange runs it again.
+   Check the placed count for each design. Select a thumbnail to locate it.
+   Click a small sheet at the bottom to switch pages. The picker above
+   the preview reaches any page. Use Fit to reset zoom and drag blank
+   space to pan.
+   Toggle Dark film to check white designs. The preview color never prints.
+
+6. Select a copy to drag, rotate 90 degrees or lock it. Arrow keys move
+   0.01 in or 0.0001 m in the current unit. Hold Shift for ten times the
+   distance. On wider screens, use X and Y to enter precise offsets from
+   the top left. Click empty space or the close button to restore the
+   sheet previews. Lock copies to keep them in place during arrangement.
+   Unlock before reducing their quantity or making their sheet smaller.
+   Fix any clearance warnings before saving or export.
+
+ROLL SLICES
+
+Choose 1 m or 39 in in Sheet setup, or open Export files and choose Slice
+roll. Enter a custom Slice length if needed. Set File length as follows.
+
+  Exact length     Every file has the selected length, including the last.
+  Trim last file   Only the final file shortens to the last row plus margin.
+  Trim each file   Use the selected length as a maximum. Save film on
+                   each file. File format limits can reduce this maximum.
+
+A true meter is about 39.37008 inches. A 39-inch slice is 0.9906 m.
+Each slice includes the top and bottom margins. The layout keeps copies
+whole and can rearrange unlocked copies to fit. If one cannot fit, use
+a longer slice or smaller artwork. Exact slices beyond the file format
+limit require a new length, format or resolution.
+
+When changing lengths during export, choose Update layout. Review the file
+count, first and last sizes, total material and quote before exporting.
+Open the sample named 1 m roll - trim last.gang to try this workflow.
+
+PRICING
+
+Open Edit rates to set the currency, units, price, rounding increment and
+minimum charge. Use 0 for exact billing or no minimum. Per meter and Per
+inch add all exported lengths including margins and blank space, then
+round up once. Set the rate for the pricing unit you choose.
+Use Per sheet to bill a fixed price for every sheet or roll part.
+Material area includes margins and unused space. Design area adds width
+times height times copies, including the bounding squares of round logos.
+Select Save preset to store these settings in materials.json beside the app.
+Give the preset a new name to keep the original. Back up materials.json
+and preferences.json when updating the portable folder.
+
+SAVE AND EXPORT
+
+Save produces one editable .gang project with the originals and settings.
+Reopen sliced jobs in version 0.2 or later. More > Save project as keeps
+a separate copy for a repeat order. Shortcuts include Ctrl+N, Ctrl+O,
+Ctrl+S, Ctrl+Z and Ctrl+Y. More > Open sample order restores the built-in example.
+
+Export files opens the output settings. Choose PNG, TIFF or PDF, check PPI
+and the color profile, then choose a parent folder. The app makes a new
+folder containing numbered files. Use a location with plenty of free space.
+A 22 x 39 inch TIFF at 300 PPI needs roughly 295 MiB. TIFF is uncompressed.
+PDF retains the original raster resolution and supports separate placements.
+Some SVG effects and custom profile conversions require rasterization.
+
+Automatic color uses the shared embedded RGB profile where possible. Mixed
+profiles convert to sRGB. Untagged input is treated as sRGB. A custom RGB
+ICC overrides automatic color. This preview is not a calibrated soft proof.
+A higher export PPI cannot restore detail absent in the source.
+
+BEFORE PRODUCTION
+
+Open one sample at actual size, disable automatic fitting, check the
+dimensions and blank edges, inspect white and transparent areas, and test
+one physical proof. For stickers, verify the individual cut outlines in
+the shop software. Read TEST RESULTS.txt for the scope of local testing.
